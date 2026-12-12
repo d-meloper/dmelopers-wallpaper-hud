@@ -1,0 +1,5 @@
+#pragma once
+
+namespace hud::studioBootstrap {
+inline constexpr wchar_t sourceImportMarker[] = L"@HUD_STUDIO_SOURCE_IMPORT_MARKER@";
+}

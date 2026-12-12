@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/d-meloper/dmelopers-wallpaper-hud-assets/main/schemas/v1/catalog.schema.json",
+  "title": "Wallpaper HUD official catalog v1",
+  "description": "The payload of the signed official catalog. The application validates canonical release paths, UTF-8 byte bounds, immutable package pins, generations and exact dependency references in addition to this structural schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generation",
+    "generatedAt",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "generatedAt": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 1024,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "displayName": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": {
+        "pattern": "^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+        "maxLength": 35
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": {
+        "pattern": "^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+        "maxLength": 35
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f]*$"
+      }
+    },
+    "packagePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "devRevision",
+        "hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 500001,
+          "maximum": 1000000
+        },
+        "devRevision": {
+          "type": "string",
+          "pattern": "^r1\\.dev\\.(?:[5-9][0-9]{5}|1000000)$"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisherId",
+        "packageId",
+        "packageVersion",
+        "packagePin"
+      ],
+      "properties": {
+        "publisherId": {
+          "const": "dmeloper"
+        },
+        "packageId": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "packageVersion": {
+          "$ref": "common.schema.json#/$defs/semver"
+        },
+        "packagePin": {
+          "$ref": "#/$defs/packagePin"
+        }
+      }
+    },
+    "artifact": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        {
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https://github\\.com/d-meloper/dmelopers-wallpaper-hud-assets/releases/download/[0-9A-Za-z.+-]+/[0-9A-Za-z.+-]+$"
+            },
+            "sizeBytes": {
+              "maximum": 2147483647
+            }
+          }
+        }
+      ]
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packageVersion",
+        "requirements",
+        "status",
+        "releaseTag",
+        "packagePin",
+        "artifacts"
+      ],
+      "properties": {
+        "packageVersion": {
+          "$ref": "common.schema.json#/$defs/semver"
+        },
+        "requirements": {
+          "$ref": "common.schema.json#/$defs/requirements"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "deprecated",
+            "withdrawn"
+          ]
+        },
+        "releaseTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^(?:asset|preset)-[0-9A-Za-z.+-]+$"
+        },
+        "sourceCommit": {
+          "$ref": "common.schema.json#/$defs/commit"
+        },
+        "publishedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "packagePin": {
+          "$ref": "#/$defs/packagePin"
+        },
+        "dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisherId",
+        "packageId",
+        "kind",
+        "displayName",
+        "versions"
+      ],
+      "properties": {
+        "publisherId": {
+          "const": "dmeloper"
+        },
+        "packageId": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "asset",
+            "preset"
+          ]
+        },
+        "displayName": {
+          "$ref": "#/$defs/displayName"
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "readmePath": {
+          "type": "string",
+          "pattern": "^(?:assets|presets)/[a-z0-9][a-z0-9-]{0,127}/README\\.md$"
+        },
+        "previewPaths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^previews/[a-z0-9][a-z0-9-]{0,127}/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\\.(?:png|jpg|jpeg|webp|gif)$"
+          },
+          "uniqueItems": true
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1024,
+          "items": {
+            "$ref": "#/$defs/version"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "readmePath": {
+                "pattern": "^assets/[a-z0-9][a-z0-9-]{0,127}/README\\.md$"
+              },
+              "versions": {
+                "items": {
+                  "properties": {
+                    "artifacts": {
+                      "allOf": [
+                        {
+                          "items": {
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "asset",
+                                  "standalone"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ]
+                          }
+                        },
+                        {
+                          "contains": {
+                            "properties": {
+                              "kind": {
+                                "const": "asset"
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ]
+                          },
+                          "minContains": 1,
+                          "maxContains": 1
+                        }
+                      ]
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "dependencies"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "readmePath": {
+                "pattern": "^presets/[a-z0-9][a-z0-9-]{0,127}/README\\.md$"
+              },
+              "versions": {
+                "items": {
+                  "properties": {
+                    "artifacts": {
+                      "allOf": [
+                        {
+                          "items": {
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "preset"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ]
+                          }
+                        },
+                        {
+                          "contains": {
+                            "properties": {
+                              "kind": {
+                                "const": "preset"
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ]
+                          },
+                          "minContains": 1,
+                          "maxContains": 1
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

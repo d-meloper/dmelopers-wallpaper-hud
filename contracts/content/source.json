@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/d-meloper/dmelopers-wallpaper-hud-assets",
+  "commit": "fae7fa48164f7acfc61a1d06206c04d7cf2cb6e9",
+  "files": [
+    {
+      "sourcePath": "schemas/v1/common.schema.json",
+      "path": "v1/common.schema.json",
+      "sha256": "90e25faa4c67bdecbb032f459a5ab8dcc65011101cd0b577d15b14b67d880a6d"
+    },
+    {
+      "sourcePath": "schemas/v1/content-contract.schema.json",
+      "path": "v1/content-contract.schema.json",
+      "sha256": "60cb608091dc0b446dd0820d115a8113a090056155339c5fd9b6bb6494241446"
+    },
+    {
+      "sourcePath": "schemas/v1/catalog.schema.json",
+      "path": "v1/catalog.schema.json",
+      "sha256": "6292ccea23e684056cb3db953b2f0b85dd20ff19405c291eb75de49a1f3ef82d"
+    }
+  ]
+}

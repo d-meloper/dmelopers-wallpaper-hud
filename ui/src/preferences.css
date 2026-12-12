@@ -1,0 +1,236 @@
+/* Adapted from dmelopers-settings v1.0.0 src/styles/preferences.scss.
+   Keep popup layering on Ant's body portal and scope shared control styles. */
+
+/* Ant Message mounts on document.body outside the preference provider. */
+.preference-feedback-message {
+  overflow-wrap: anywhere;
+}
+.preference-feedback-message--multiline {
+  display: inline-block;
+  max-inline-size: calc(100vw - 84px);
+  max-block-size: 40vh;
+  overflow: auto;
+  text-align: start;
+  vertical-align: top;
+  white-space: pre-line;
+}
+
+:is(.dmeloper-settings, .dmeloper-settings-teleports) {
+  --preference-content-inset: 16px;
+  --preference-action-gap: 8px;
+  --preference-icon-action-compact: 28px;
+  --preference-icon-action-toolbar: 32px;
+  --preference-control-height: 32px;
+  --preference-section-title-size: 18px;
+  --preference-section-title-line: 28px;
+  --preference-toolbar-title-size: 16px;
+  --preference-hover-duration: 150ms;
+  --preference-state-duration: 220ms;
+  --preference-focus-color: var(--ant-color-primary-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5714285714;
+  -webkit-font-smoothing: antialiased;
+}
+.dmeloper-settings img {
+  -webkit-user-drag: none;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .ant-btn:not(:focus-visible) {
+  box-shadow: var(--preference-button-shadow, none);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-icon-action.ant-btn {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--preference-icon-action-size, var(--preference-icon-action-compact));
+  block-size: var(--preference-icon-action-size, var(--preference-icon-action-compact));
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--preference-icon-color, var(--ant-color-text-secondary));
+  transition: background-color var(--preference-hover-duration), color var(--preference-hover-duration),
+    opacity var(--preference-hover-duration);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-icon-action.ant-btn:enabled:hover {
+  background: var(--ant-color-fill-tertiary);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-icon-action.ant-btn:focus-visible {
+  outline: 2px solid var(--preference-focus-color);
+  outline-offset: 2px;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-icon-action.ant-btn:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-native-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: 6px;
+  color: var(--ant-color-text);
+  background: var(--ant-color-bg-container);
+  font: inherit;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-native-input:focus {
+  outline: 2px solid var(--preference-focus-color);
+  outline-offset: 1px;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-native-input:disabled {
+  opacity: 0.5;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) input[type='checkbox'] {
+  accent-color: var(--app-primary);
+}
+:where(.dmeloper-settings, .dmeloper-settings-teleports) :is(.preference-page-title, .preference-section-title) {
+  color: var(--ant-color-text);
+  font-size: var(--preference-section-title-size);
+  font-weight: 600;
+  line-height: var(--preference-section-title-line);
+  overflow-wrap: anywhere;
+}
+:where(.dmeloper-settings, .dmeloper-settings-teleports) .preference-page-title {
+  margin: 0 0 20px;
+}
+:where(.dmeloper-settings, .dmeloper-settings-teleports) .preference-panel {
+  min-inline-size: 0;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg, 8px);
+  background: var(--preference-panel-fill, var(--ant-color-bg-elevated));
+}
+:where(.dmeloper-settings, .dmeloper-settings-teleports) .preference-panel--inset {
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--ant-color-border-secondary);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .hud-dialog .ant-modal-close + .ant-modal-header {
+  padding-inline-end: 24px;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .hud-dialog .ant-modal-body {
+  max-block-size: calc(100vh - 180px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .hud-dialog .dialog-description {
+  margin: 0 0 12px;
+  color: var(--ant-color-text-tertiary);
+  line-height: 1.5;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .hud-dialog .field-label {
+  margin: 0 0 8px;
+  color: var(--ant-color-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .hud-dialog
+  :is(.ant-input:not(:disabled), .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled)) {
+  background: var(--ant-color-bg-layout);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .hud-dialog .ant-input-affix-wrapper > .ant-input {
+  background: transparent;
+}
+.preference-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--preference-action-gap, 8px);
+}
+.preference-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--preference-action-gap, 8px);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports)
+  :is(.ant-input-number .ant-input-number-input, input[type='number'], .locale-ltr-input input, input.locale-ltr-input) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-detail-tabs > .ant-tabs-nav .ant-tabs-tab {
+  margin: 0;
+  padding: 0;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .preference-detail-tabs > .ant-tabs-nav .ant-tabs-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 16px;
+}
+.dmeloper-settings .preference-sections .ant-select {
+  flex-shrink: 0;
+  width: max-content;
+  min-width: 7rem;
+  max-width: 100%;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports)
+  :is(.preference-sections .ant-select-single, .preference-select-wrap.ant-select-single) .ant-select-selector {
+  height: auto;
+  min-height: var(--preference-control-height);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports)
+  :is(.preference-sections .ant-select, .preference-select-wrap) .ant-select-selection-item {
+  padding-block: 4px;
+  line-height: 22px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports, .dmeloper-settings-popup)
+  :is(.ant-select-dropdown, .ant-dropdown),
+:is(.dmeloper-settings-popup.ant-select-dropdown, .dmeloper-settings-popup.ant-dropdown) {
+  max-width: calc(100vw - 24px);
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports, .dmeloper-settings-popup)
+  :is(.ant-select-item-option-content, .ant-dropdown-menu-title-content) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+:is(.dmeloper-settings, .dmeloper-settings-teleports)
+  :is(.ant-switch, .ant-select-selector, .ant-input-number, .ant-slider-rail, .ant-slider-track, .color-picker__trigger, .preference-native-input),
+:is(.dmeloper-settings, .dmeloper-settings-teleports) .ant-slider-handle::after {
+  transition-property: background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--preference-state-duration);
+  transition-timing-function: ease;
+}
+
+.preview-action-target:enabled:not([aria-disabled='true']) { cursor: pointer; }
+.preview-action-target:focus-visible {
+  outline: 2px solid var(--preference-focus-color);
+  outline-offset: -2px;
+}
+
+.preview-action-hint {
+  position: absolute;
+  top: var(--preview-action-hint-top, 50%);
+  bottom: var(--preview-action-hint-bottom, auto);
+  left: 50%;
+  transform: translate(-50%, var(--preview-action-hint-y, -50%));
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ant-color-bg-elevated) 75%, transparent);
+  color: var(--ant-color-text);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.preview-action-hint-icon { flex: none; width: 16px; height: 16px; opacity: .6; }
+.preview-action-target:enabled:not([aria-disabled='true']):is(:hover, :focus-visible) > .preview-action-hint { display: flex; }
+
+@media (hover: none) {
+  .preview-action-target:enabled:not([aria-disabled='true']) > .preview-action-hint { display: flex; }
+}

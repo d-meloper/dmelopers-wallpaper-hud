@@ -1,0 +1,6 @@
+#pragma once
+// Generated from the checked-in source pin during configuration, never fetched
+// at runtime. CMake verifies every pinned schema's bytes before compiling.
+namespace hud::content::detail {
+inline constexpr char schemaSource[] = R"HUD_SOURCE(@HUD_CONTENT_SCHEMA_SOURCE@)HUD_SOURCE";
+}

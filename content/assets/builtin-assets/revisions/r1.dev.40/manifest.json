@@ -1,0 +1,274 @@
+{
+  "assetId": "fa27d532-00d6-5534-90ae-48f36eb7c381",
+  "contentContract": {
+    "origin": {
+      "kind": "local"
+    },
+    "requirements": {
+      "apiVersion": 1,
+      "engine": "wallpaper-hud",
+      "requiredCapabilities": [
+        "native-objects",
+        "sorting-layers",
+        "desktop-icon-order",
+        "shared-object-size",
+        "static-images",
+        "slot-components",
+        "launch-items",
+        "object-groups",
+        "asset-layouts",
+        "object-input-regions",
+        "hover-calls",
+        "hover-feedback",
+        "image-nine-slice",
+        "asset-script-ascrt",
+        "asset-script-user-controls",
+        "asset-script-component-controls",
+        "asset-object-order",
+        "asset-script-item-name",
+        "asset-script-launch-target",
+        "image-visual-transform-shared",
+        "paint-order-input",
+        "asset-public-definitions",
+        "asset-image-gallery",
+        "asset-slot-skins",
+        "asset-object-editor-layouts",
+        "shared-slot-item-prefab",
+        "public-object-group-prefab",
+        "image-shadow",
+        "object-update-ms",
+        "relative-outline",
+        "edit-exposure-component",
+        "input-group",
+        "mouse-emphasis-press",
+        "object-click-actions"
+      ]
+    },
+    "schemaVersion": 1
+  },
+  "createdAt": "2026-12-09T00:00:00Z",
+  "devRevision": "r1.dev.40",
+  "format": "WallpaperHUD.Asset",
+  "hash": "20fe41068719aabaa359c2f563649148ebe5f23df2d19f2a5e80a1c3f925b52f",
+  "imageGallery": {
+    "folders": [
+      {
+        "en": "Favorites",
+        "id": "favorites",
+        "ko": "즐겨찾기"
+      },
+      {
+        "en": "Basic shapes",
+        "id": "shapes",
+        "ko": "기본 도형",
+        "useDeclaredOrder": true
+      },
+      {
+        "en": "Slot appearance",
+        "id": "slots",
+        "ko": "슬롯 모양",
+        "slotOnly": true
+      },
+      {
+        "en": "Custom images",
+        "id": "custom",
+        "ko": "사용자 이미지"
+      }
+    ],
+    "images": [
+      {
+        "folderId": "shapes",
+        "id": "circle.png",
+        "labels": {
+          "en-US": "Circle",
+          "ko-KR": "원"
+        },
+        "name": "Circle",
+        "resource": "resources/abacfe893751b8a853386050d43582c9c34ce9f983caf0e02ca7bd6b5ea3aceb.whasset",
+        "resourceName": "circle.png"
+      },
+      {
+        "folderId": "shapes",
+        "id": "square.png",
+        "labels": {
+          "en-US": "Square",
+          "ko-KR": "정사각형"
+        },
+        "name": "Square",
+        "resource": "resources/822fb1e9f90949275932adb8ffb5284c104a2a48557842da04efec819ca4dc8f.whasset",
+        "resourceName": "square.png"
+      },
+      {
+        "folderId": "shapes",
+        "id": "triangle.png",
+        "labels": {
+          "en-US": "Triangle",
+          "ko-KR": "삼각형"
+        },
+        "name": "Triangle",
+        "resource": "resources/7ab52a2504c4984941e7f1da2374257185ef25fa84f45efabf6b9cfa6cd721ab.whasset",
+        "resourceName": "triangle.png"
+      },
+      {
+        "folderId": "shapes",
+        "id": "star.png",
+        "labels": {
+          "en-US": "Star",
+          "ko-KR": "별"
+        },
+        "name": "Star",
+        "resource": "resources/3fb47b104cfa68859064a9605b3222a58f795457016ce1eecf52ac3aaaf3e8da.whasset",
+        "resourceName": "star.png"
+      },
+      {
+        "folderId": "slots",
+        "highlightId": "slot-ring-hover.png",
+        "id": "slot-ring.png",
+        "labels": {
+          "en-US": "Slot ring",
+          "ko-KR": "슬롯 링"
+        },
+        "name": "Slot ring",
+        "nineSlice": {
+          "borderMode": "fit-shorter-axis",
+          "bottom": 63,
+          "enabled": true,
+          "left": 63,
+          "right": 63,
+          "top": 63
+        },
+        "resource": "resources/5404a5fe419b56e86cdfe0355edae2d7dfc9f7e0fe676105592901e8b61bb5f4.whasset",
+        "resourceName": "slot-ring.png"
+      },
+      {
+        "folderId": "slots",
+        "id": "slot-ring-hover.png",
+        "labels": {
+          "en-US": "Slot ring highlight",
+          "ko-KR": "슬롯 링 강조"
+        },
+        "name": "Slot ring highlight",
+        "nineSlice": {
+          "borderMode": "fit-shorter-axis",
+          "bottom": 63,
+          "enabled": true,
+          "left": 63,
+          "right": 63,
+          "top": 63
+        },
+        "resource": "resources/347722605c5ef67ac4aedd5599d3df1ae0517107a29132016b39765928145baf.whasset",
+        "resourceName": "slot-ring-hover.png"
+      }
+    ],
+    "version": 1
+  },
+  "layouts": [
+    {
+      "elements": {
+        "1": {
+          "active": false,
+          "behindDesktopIcons": false,
+          "height": 60.0,
+          "loadOrder": 0,
+          "position": 0,
+          "rotation": 0.0,
+          "scale": 1.0,
+          "sizeExplicit": true,
+          "sortingLayer": 2,
+          "width": 60.0,
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "id": "default",
+      "name": "기본 레이아웃"
+    }
+  ],
+  "legacyGroupFields": false,
+  "name": "Built-in Assets",
+  "nextStableId": 2,
+  "objectEditorLayouts": {
+    "path": "object-editor-layouts.json",
+    "sha256": "880dc52afd83123dd8c907501d0bd135184ed079958b612cd98bbbe981cd4547"
+  },
+  "objectOrder": [
+    1
+  ],
+  "resources": [
+    {
+      "kind": "image",
+      "names": [
+        "circle.png"
+      ],
+      "path": "resources/abacfe893751b8a853386050d43582c9c34ce9f983caf0e02ca7bd6b5ea3aceb.whasset",
+      "runtimeFile": "abacfe893751b8a853386050d43582c9c34ce9f983caf0e02ca7bd6b5ea3aceb.whasset",
+      "sha256": "ec108a12443a1ee22aea4c11e992343a997de0145c9bf2cf25e2dfb2f65ef6f2"
+    },
+    {
+      "kind": "image",
+      "names": [
+        "square.png"
+      ],
+      "path": "resources/822fb1e9f90949275932adb8ffb5284c104a2a48557842da04efec819ca4dc8f.whasset",
+      "runtimeFile": "822fb1e9f90949275932adb8ffb5284c104a2a48557842da04efec819ca4dc8f.whasset",
+      "sha256": "7d093bf57dce0cf29c44fae85c3e2f35c20f8ec40c6136afdaecfc3d70751bd5"
+    },
+    {
+      "kind": "image",
+      "names": [
+        "triangle.png"
+      ],
+      "path": "resources/7ab52a2504c4984941e7f1da2374257185ef25fa84f45efabf6b9cfa6cd721ab.whasset",
+      "runtimeFile": "7ab52a2504c4984941e7f1da2374257185ef25fa84f45efabf6b9cfa6cd721ab.whasset",
+      "sha256": "6e32f7adcc6b8b17ef1558a7acb50f035cde273eaa16623309dc46dcaf04d80c"
+    },
+    {
+      "kind": "image",
+      "names": [
+        "star.png"
+      ],
+      "path": "resources/3fb47b104cfa68859064a9605b3222a58f795457016ce1eecf52ac3aaaf3e8da.whasset",
+      "runtimeFile": "3fb47b104cfa68859064a9605b3222a58f795457016ce1eecf52ac3aaaf3e8da.whasset",
+      "sha256": "07889df7a53487ab9aaaf0fa8a288a6d55403e2f9a9176eda48b218ae4dc1b79"
+    },
+    {
+      "kind": "image",
+      "names": [
+        "slot-ring.png"
+      ],
+      "path": "resources/5404a5fe419b56e86cdfe0355edae2d7dfc9f7e0fe676105592901e8b61bb5f4.whasset",
+      "runtimeFile": "5404a5fe419b56e86cdfe0355edae2d7dfc9f7e0fe676105592901e8b61bb5f4.whasset",
+      "sha256": "393da4a28bdb8f7e0e15c355a8a5919b5c15a32fce8658992d75664a0f002dc4"
+    },
+    {
+      "kind": "image",
+      "names": [
+        "slot-ring-hover.png"
+      ],
+      "path": "resources/347722605c5ef67ac4aedd5599d3df1ae0517107a29132016b39765928145baf.whasset",
+      "runtimeFile": "347722605c5ef67ac4aedd5599d3df1ae0517107a29132016b39765928145baf.whasset",
+      "sha256": "d590f1fb40216a7c7a404d463afc77fb1d8eff20b067eaf1c69c0c4d21894b72"
+    }
+  ],
+  "revision": 40,
+  "runtime": {
+    "engine": "wallpaper-hud",
+    "version": 1
+  },
+  "scene": "scene.bin",
+  "scripts": [
+    {
+      "id": "edit-mode",
+      "order": 0,
+      "path": "scripts/edit-mode.ascrt",
+      "sha256": "4b697412c26657ab13e49103610138a4c5d1d0a6e69f19bb13344328080d0d19"
+    },
+    {
+      "id": "component",
+      "order": 1,
+      "path": "scripts/component.ascrt",
+      "sha256": "2532ea5eb0823d3f126ca31949f43e461020e96952f7a128f2a6f5b629c46b74"
+    }
+  ],
+  "version": 12
+}

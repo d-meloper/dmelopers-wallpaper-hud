@@ -19,8 +19,14 @@ body:
     id: windows
     attributes:
       label: Windows version and display scaling / Windows 버전과 화면 배율
+      description: For display issues, include the resolution and monitor count. 화면 문제라면 해상도와 모니터 수도 알려 주세요.
     validations:
       required: true
+  - type: input
+    id: installation
+    attributes:
+      label: Installation method (optional) / 설치 방법 (선택)
+      description: For installation issues, include whether this was a first install, update or reinstall. 설치 문제라면 첫 설치·업데이트·재설치 중 어느 경우였는지 알려 주세요.
   - type: input
     id: context
     attributes:
@@ -42,4 +48,4 @@ body:
     id: error
     attributes:
       label: Error code or log excerpt / 오류 코드 또는 로그 일부
-      description: Include only the relevant lines. 관련 부분만 첨부해 주세요.
+      description: Share only the relevant lines and remove account names, personal paths and credentials. 관련 부분만 공유하고 계정 이름·개인 경로·인증 정보는 지워 주세요.

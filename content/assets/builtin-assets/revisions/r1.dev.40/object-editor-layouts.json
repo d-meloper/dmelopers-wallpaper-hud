@@ -1,0 +1,185 @@
+{
+  "format": "WallpaperHUD.ObjectEditorLayouts",
+  "prefabs": {
+    "bubble-slot": {
+      "editor": [
+        {
+          "icon": "play-circle",
+          "id": "slot-item",
+          "items": [
+            {
+              "action": "slot.empty",
+              "label": {
+                "en-US": "There’s no launch object yet.",
+                "ko-KR": "아직 실행 객체가 없습니다."
+              },
+              "target": "item"
+            },
+            {
+              "action": "slot.createItem",
+              "label": {
+                "en-US": "+ Add launch object",
+                "ko-KR": "+ 실행 객체 추가"
+              },
+              "target": "item"
+            },
+            {
+              "group": "image.basic",
+              "target": "item"
+            },
+            {
+              "group": "item.launch",
+              "target": "item"
+            },
+            {
+              "divider": true
+            },
+            {
+              "transform": [
+                {
+                  "group": "transform.position",
+                  "target": "item"
+                },
+                {
+                  "group": "transform.size",
+                  "target": "item"
+                },
+                {
+                  "field": "object.rotation",
+                  "target": "item"
+                },
+                {
+                  "field": "slot.itemSizeLinked",
+                  "target": "item"
+                }
+              ]
+            }
+          ],
+          "title": {
+            "en-US": "Slot launch object",
+            "ko-KR": "슬롯 실행 객체"
+          }
+        },
+        {
+          "defaultCollapsed": true,
+          "icon": "image",
+          "id": "slot-image",
+          "items": [
+            {
+              "group": "image.basic",
+              "target": "slot"
+            },
+            {
+              "field": "click.target",
+              "target": "slot"
+            }
+          ],
+          "title": {
+            "en-US": "Slot",
+            "ko-KR": "슬롯"
+          }
+        },
+        {
+          "defaultCollapsed": true,
+          "icon": "move",
+          "id": "slot-transform",
+          "items": [
+            {
+              "group": "transform.position",
+              "target": "slot"
+            },
+            {
+              "group": "transform.size",
+              "target": "slot"
+            },
+            {
+              "field": "object.rotation",
+              "target": "slot"
+            }
+          ],
+          "title": {
+            "en-US": "Transform",
+            "ko-KR": "트랜스폼"
+          }
+        }
+      ]
+    },
+    "general-object": {
+      "editor": [
+        {
+          "icon": "play",
+          "id": "basic",
+          "items": [
+            {
+              "group": "image.basic"
+            },
+            {
+              "group": "item.launch"
+            }
+          ],
+          "title": {
+            "en-US": "Launch object",
+            "ko-KR": "실행 객체"
+          }
+        },
+        {
+          "defaultCollapsed": true,
+          "icon": "move",
+          "id": "transform",
+          "items": [
+            {
+              "group": "transform.position"
+            },
+            {
+              "group": "transform.size"
+            },
+            {
+              "field": "object.rotation"
+            }
+          ],
+          "title": {
+            "en-US": "Transform",
+            "ko-KR": "트랜스폼"
+          }
+        }
+      ]
+    },
+    "image-object": {
+      "editor": [
+        {
+          "icon": "image",
+          "id": "image",
+          "items": [
+            {
+              "group": "image.basic"
+            }
+          ],
+          "title": {
+            "en-US": "Image",
+            "ko-KR": "이미지"
+          }
+        },
+        {
+          "icon": "move",
+          "id": "transform",
+          "items": [
+            {
+              "group": "transform.position"
+            },
+            {
+              "group": "transform.size"
+            },
+            {
+              "field": "object.rotation"
+            }
+          ],
+          "title": {
+            "en-US": "Transform",
+            "ko-KR": "트랜스폼"
+          }
+        }
+      ]
+    }
+  },
+  "version": 1
+}

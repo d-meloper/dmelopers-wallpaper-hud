@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/d-meloper/dmelopers-wallpaper-hud-assets/main/schemas/v1/content-contract.schema.json",
+  "title": "Optional Wallpaper HUD contentContract metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "origin",
+    "requirements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "origin": {
+      "$ref": "common.schema.json#/$defs/origin"
+    },
+    "requirements": {
+      "$ref": "common.schema.json#/$defs/requirements"
+    }
+  },
+  "description": "Optional additive metadata in existing native library manifests and pins. Missing metadata means legacy local content. It is excluded from the existing logical hash; the archive digest binds actual distributed bytes."
+}
+

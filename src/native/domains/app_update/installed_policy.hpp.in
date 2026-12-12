@@ -1,0 +1,13 @@
+#pragma once
+
+#include "native/domains/app_update/app_update_feed.hpp"
+
+namespace hud::app_update {
+
+inline constexpr auto installedChannel = Channel::@channel@;
+
+inline Policy compiledPolicy() {
+    return {installedChannel, "@repository@", @repository_id@ULL, "@bundle_code@", "@msi_code@"};
+}
+
+} // namespace hud::app_update

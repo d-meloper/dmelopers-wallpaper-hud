@@ -1,0 +1,298 @@
+{
+  "editMode": {
+    "anchors": [],
+    "emptyMenu": [
+      "add",
+      "paste",
+      "separator",
+      "edit-mode"
+    ],
+    "objectMenu": [
+      "add",
+      "copy",
+      "paste",
+      "duplicate",
+      "delete",
+      "separator",
+      "order",
+      "separator",
+      "edit-mode"
+    ],
+    "prefabControls": {
+      "bubble-slot": [
+        {
+          "component": "image",
+          "field": "image.path",
+          "group": "object-editor/image",
+          "id": "slot-object-replacement",
+          "kind": "imageFile",
+          "label": "이미지",
+          "order": 0
+        }
+      ],
+      "image-object": [
+        {
+          "component": "image",
+          "field": "image.path",
+          "group": "object-editor/image",
+          "id": "image-object-replacement",
+          "kind": "imageFile",
+          "label": "이미지",
+          "order": 0
+        },
+        {
+          "component": "image",
+          "field": "image.offsetX",
+          "group": "object-editor/image",
+          "id": "image-object-offset-x",
+          "kind": "number",
+          "label": "X 오프셋 (DIP)",
+          "order": 1
+        },
+        {
+          "component": "image",
+          "field": "image.offsetY",
+          "group": "object-editor/image",
+          "id": "image-object-offset-y",
+          "kind": "number",
+          "label": "Y 오프셋 (DIP)",
+          "order": 2
+        },
+        {
+          "component": "image",
+          "field": "image.scale",
+          "group": "object-editor/image",
+          "id": "image-object-scale",
+          "kind": "number",
+          "label": "배율 오프셋 (1=원래 크기)",
+          "order": 3
+        }
+      ]
+    },
+    "prefabs": [
+      {
+        "components": [
+          "image",
+          "outline",
+          "edit-exposure",
+          "hover-feedback",
+          "item"
+        ],
+        "id": "general-object",
+        "image": {
+          "height": 60.0,
+          "path": "resources/abacfe893751b8a853386050d43582c9c34ce9f983caf0e02ca7bd6b5ea3aceb.whasset",
+          "shadow": {
+            "angle": 45.0,
+            "blur": 10.0,
+            "color": 0,
+            "distance": 7.0,
+            "enabled": true,
+            "opacity": 0.5,
+            "spread": 0.0
+          },
+          "width": 60.0
+        },
+        "name": {
+          "en-US": "Launch object",
+          "ko-KR": "실행 객체"
+        }
+      },
+      {
+        "components": [
+          "image",
+          "slot",
+          "edit-exposure",
+          "hover-feedback"
+        ],
+        "defaultSlotItemPrefab": "general-object",
+        "editAttachedItemThroughSlot": true,
+        "id": "bubble-slot",
+        "image": {
+          "height": 60.0,
+          "path": "resources/5404a5fe419b56e86cdfe0355edae2d7dfc9f7e0fe676105592901e8b61bb5f4.whasset",
+          "shadow": {
+            "angle": 45.0,
+            "blur": 10.0,
+            "color": 0,
+            "distance": 7.0,
+            "enabled": false,
+            "opacity": 0.5,
+            "spread": 0.0
+          },
+          "width": 60.0
+        },
+        "name": {
+          "en-US": "Slot",
+          "ko-KR": "슬롯"
+        },
+        "slotAppearance": {
+          "authoredSlots": [],
+          "hoverFeedback": {
+            "clickEnabled": true,
+            "clickExpand": {
+              "delayMs": 0.0,
+              "durationMs": 60.0,
+              "ease": 3
+            },
+            "clickReturn": {
+              "delayMs": 0.0,
+              "durationMs": 200.0,
+              "ease": 2
+            },
+            "clickScale": 1.1,
+            "enter": {
+              "delayMs": 0.0,
+              "durationMs": 120.0,
+              "ease": 3
+            },
+            "exit": {
+              "delayMs": 0.0,
+              "durationMs": 120.0,
+              "ease": 3
+            },
+            "outlineEnabled": false,
+            "pivotX": 1,
+            "pivotY": 1,
+            "press": {
+              "delayMs": 100.0,
+              "durationMs": 80.0,
+              "ease": 3
+            },
+            "pressEnabled": true,
+            "pressScale": 0.85,
+            "scale": 1.25,
+            "scaleEnabled": true
+          },
+          "hoverReceiver": 1
+        }
+      },
+      {
+        "components": [
+          "image",
+          "outline",
+          "edit-exposure"
+        ],
+        "id": "image-object",
+        "image": {
+          "height": 60.0,
+          "path": "resources/abacfe893751b8a853386050d43582c9c34ce9f983caf0e02ca7bd6b5ea3aceb.whasset",
+          "shadow": {
+            "angle": 45.0,
+            "blur": 10.0,
+            "color": 0,
+            "distance": 7.0,
+            "enabled": true,
+            "opacity": 0.5,
+            "spread": 0.0
+          },
+          "width": 60.0
+        },
+        "name": {
+          "en-US": "Image",
+          "ko-KR": "이미지"
+        }
+      },
+      {
+        "components": [
+          "object-group",
+          "edit-exposure"
+        ],
+        "id": "object-group",
+        "name": {
+          "en-US": "Object group",
+          "ko-KR": "객체 묶음"
+        },
+        "objectGroup": {
+          "defaultPrefab": "bubble-slot",
+          "prefabs": [
+            "general-object",
+            "bubble-slot",
+            "image-object"
+          ]
+        }
+      },
+      {
+        "components": [
+          "edit-exposure",
+          "item"
+        ],
+        "id": "empty-slot-item",
+        "name": {
+          "en-US": "Empty slot launch object",
+          "ko-KR": "빈 슬롯 실행 객체"
+        }
+      }
+    ],
+    "publicObjects": [],
+    "slotItemPrefab": "empty-slot-item",
+    "version": 1
+  },
+  "format": "WallpaperHUD.AssetScript",
+  "id": "edit-mode",
+  "links": [],
+  "objects": [
+    {
+      "components": {
+        "basic": {
+          "hoverReceive": {
+            "kind": 1,
+            "mode": 0
+          },
+          "image": {
+            "animationSpeed": 1.0,
+            "crop": {
+              "bottom": 0.0,
+              "left": 0.0,
+              "right": 0.0,
+              "top": 0.0
+            },
+            "filterMode": "smooth",
+            "nineSlice": {
+              "bottom": 0,
+              "enabled": false,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "path": "resources/347722605c5ef67ac4aedd5599d3df1ae0517107a29132016b39765928145baf.whasset",
+            "pixelGrid": 0,
+            "shadow": {
+              "angle": 45.0,
+              "blur": 6.0,
+              "color": 0,
+              "distance": 2.0,
+              "enabled": false,
+              "opacity": 0.5,
+              "spread": 0.0
+            }
+          },
+          "outline": {
+            "color": 0,
+            "enabled": false,
+            "explicitOptions": true,
+            "width": 3.0,
+            "widthUnit": "percent"
+          }
+        },
+        "custom": {}
+      },
+      "id": 1,
+      "inputPolicyVersion": 1,
+      "name": "슬롯 공용 하이라이트",
+      "transform": {
+        "dragAllowed": false,
+        "dragEnabled": false,
+        "dragSnapAlways": false,
+        "hoverEnabled": false,
+        "leftClickAllowed": false,
+        "resizePivotX": 1,
+        "resizePivotY": 1,
+        "rightClickAllowed": false,
+        "updateMs": 0
+      }
+    }
+  ],
+  "userControls": [],
+  "version": 4
+}

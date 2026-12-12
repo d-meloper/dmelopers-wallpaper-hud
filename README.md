@@ -16,6 +16,8 @@ DMeloper's Wallpaper HUD lets you put shortcuts to apps and folders on your Wind
 
 Save your own layout as a preset or start with a ready-made scene like **Sponge HUD**.
 
+**C++ · TypeScript · Vue** · [Build from source](docs/BUILD.md)
+
 ## Main Features
 
 - **Shortcuts that show their names on hover**
@@ -69,9 +71,14 @@ If Settings won't open or you need help with updates or presets, see the [suppor
 
 [Report a bug](https://github.com/d-meloper/dmelopers-wallpaper-hud/issues/new?template=bug_report.yml) · [Suggest a feature](https://github.com/d-meloper/dmelopers-wallpaper-hud/issues/new?template=feature_request.yml) · [Search issues](https://github.com/d-meloper/dmelopers-wallpaper-hud/issues)
 
+[Support development on Ko-fi](https://ko-fi.com/dmeloper)
+
 ## Credits
 
 - Created by [DMeloper](https://github.com/d-meloper)
+- Shared settings interface components adapted from [DMeloper's Block Pet](https://github.com/d-meloper/dmelopers-block-pet)
 - UI icons from [Solar Icons](https://icon-sets.iconify.design/solar/), [Lucide](https://lucide.dev/) and [Ant Design Icons](https://github.com/ant-design/ant-design-icons)
 
 For attribution and license terms, see **About → Third-party licenses** in the app.
+
+Wallpaper HUD's own code is available under the [MIT License](LICENSE). Third-party code and assets retain their own terms. See the [UI and attribution notices](ui/NOTICES.md).

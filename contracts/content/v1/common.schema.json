@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/d-meloper/dmelopers-wallpaper-hud-assets/main/schemas/v1/common.schema.json",
+  "title": "Wallpaper HUD public content metadata definitions",
+  "description": "Metadata only. This does not define a .hudasset or .hudpreset container or authorize code execution.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,127}$"
+    },
+    "semver": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/?#\\u0000-\\u0020\\u007f\\\\][^\\u0000-\\u0020\\u007f\\\\]*$",
+      "maxLength": 4096
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisherId",
+        "packageId",
+        "packageVersion"
+      ],
+      "properties": {
+        "publisherId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "packageId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "packageVersion": {
+          "$ref": "#/$defs/semver"
+        }
+      }
+    },
+    "origin": {
+      "description": "Provenance is a claim, not verified publisher trust. For derived content, identity and additionalSources identify upstream sources, never the local derivative's published version. additionalSources must not repeat identity; the native codec and publisher enforce this cross-field rule.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "local"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "identity"
+          ],
+          "properties": {
+            "kind": {
+              "const": "published"
+            },
+            "identity": {
+              "$ref": "#/$defs/identity"
+            },
+            "sourceRepository": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "sourceCommit": {
+              "$ref": "#/$defs/commit"
+            },
+            "releaseTag": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\u0000]+$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "identity"
+          ],
+          "properties": {
+            "kind": {
+              "const": "derived"
+            },
+            "identity": {
+              "$ref": "#/$defs/identity"
+            },
+            "sourceRepository": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "sourceCommit": {
+              "$ref": "#/$defs/commit"
+            },
+            "releaseTag": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\u0000]+$"
+            },
+            "additionalSources": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/identity"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "apiVersion",
+        "requiredCapabilities"
+      ],
+      "properties": {
+        "engine": {
+          "$ref": "#/$defs/identifier"
+        },
+        "apiVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "minHudVersion": {
+          "$ref": "#/$defs/semver"
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "description": "Engine identifiers may describe unsupported engines. The native host must check engine, API, minimum host version, and every capability before modifying current state."
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "sizeBytes",
+        "archiveSha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "asset",
+            "preset",
+            "standalone"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "archiveSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "platform": {
+          "const": "win-x64"
+        },
+        "runnerVersion": {
+          "$ref": "#/$defs/semver"
+        },
+        "bundleRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "standalone"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "platform",
+              "runnerVersion",
+              "bundleRevision"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "platform"
+                  ]
+                },
+                {
+                  "required": [
+                    "runnerVersion"
+                  ]
+                },
+                {
+                  "required": [
+                    "bundleRevision"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "description": "archiveSha256 hashes final distributed bytes. It is distinct from the internal logical content hash. Standalone runner and bundle revision are independent of packageVersion."
+    },
+    "localizedText": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
+

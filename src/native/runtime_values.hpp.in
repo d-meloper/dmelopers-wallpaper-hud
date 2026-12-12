@@ -1,0 +1,5 @@
+#pragma once
+namespace hud::runtime {
+inline constexpr unsigned minimumWindowsBuild=@HUD_MIN_WINDOWS_BUILD@;
+inline constexpr wchar_t minimumWebView2Version[]=L"@HUD_MIN_WEBVIEW2_VERSION@";
+}

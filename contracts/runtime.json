@@ -1,0 +1,6 @@
+{
+  "windows": { "major": 10, "minor": 0, "minimumBuild": 19045, "architecture": "x64", "sdkNtddi": "0x0A00000A" },
+  "webView2": { "minimumVersion": "111.0.0.0", "distribution": "Evergreen" },
+  "visualCpp": { "minimumVersion": "14.44.35207.0", "architecture": "x64", "distribution": "v14 Redistributable" },
+  "formalUser": { "msvcRuntimeLibrary": "MultiThreaded", "requiresVisualCppRedistributable": false }
+}

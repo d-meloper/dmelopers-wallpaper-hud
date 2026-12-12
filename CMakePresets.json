@@ -1,0 +1,38 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-image-probe",
+      "displayName": "Windows image probe (MSVC v143 x64)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "toolset": "v143,version=14.44.35207",
+      "binaryDir": "${sourceDir}/out/image-probe",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_VERSION": "10.0.26100.0",
+        "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "image-probe-release",
+      "configurePreset": "windows-image-probe",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "image-probe-release",
+      "configurePreset": "windows-image-probe",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    }
+  ]
+}

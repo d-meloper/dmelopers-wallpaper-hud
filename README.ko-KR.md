@@ -16,6 +16,8 @@ DMeloper's Wallpaper HUD는 Windows 바탕화면에 자주 쓰는 앱과 폴더�
 
 직접 만든 배치를 프리셋으로 저장하거나 **Sponge HUD**처럼 미리 만들어진 장면으로 시작할 수 있습니다.
 
+**C++ · TypeScript · Vue** · [소스 빌드 안내](docs/BUILD.ko-KR.md)
+
 ## 주요 기능
 
 - **마우스를 올리면 이름이 나타나는 바로가기**
@@ -69,9 +71,14 @@ DMeloper's Wallpaper HUD는 Windows 바탕화면에 자주 쓰는 앱과 폴더�
 
 [버그 제보](https://github.com/d-meloper/dmelopers-wallpaper-hud/issues/new?template=bug_report.yml) · [기능 제안](https://github.com/d-meloper/dmelopers-wallpaper-hud/issues/new?template=feature_request.yml) · [기존 이슈 검색](https://github.com/d-meloper/dmelopers-wallpaper-hud/issues)
 
+[Ko-fi에서 개발 후원하기](https://ko-fi.com/dmeloper)
+
 ## 크레딧
 
 - 제작자 [DMeloper](https://github.com/d-meloper)
+- 공용 설정 UI 컴포넌트의 출처 [DMeloper's Block Pet](https://github.com/d-meloper/dmelopers-block-pet)
 - UI 아이콘 [Solar Icons](https://icon-sets.iconify.design/solar/), [Lucide](https://lucide.dev/), [Ant Design Icons](https://github.com/ant-design/ant-design-icons)
 
 자세한 출처와 이용 조건은 앱의 **앱 정보 → 제3자 라이선스 안내**에서 확인할 수 있습니다.
+
+Wallpaper HUD 자체 코드는 [MIT 라이선스](LICENSE)로 공개합니다. 제3자 코드와 리소스에는 각자의 이용 조건이 적용됩니다. [UI 및 출처 고지](ui/NOTICES.md)에서 확인할 수 있습니다.

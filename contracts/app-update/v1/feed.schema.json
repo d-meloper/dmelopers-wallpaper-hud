@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wallpaper HUD app update feed v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "product", "repository", "repositoryId", "channel", "sequence", "state", "version", "tag", "asset"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "product": { "const": "wallpaper-hud" },
+    "repository": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,38}/[a-z0-9][a-z0-9_.-]{0,99}$" },
+    "repositoryId": { "$ref": "#/$defs/safePositiveInteger" },
+    "channel": { "enum": ["stable", "test"] },
+    "sequence": { "$ref": "#/$defs/safePositiveInteger" },
+    "state": { "enum": ["active", "withdrawn"] },
+    "version": { "$ref": "#/$defs/version" },
+    "tag": { "type": "string", "pattern": "^v(0|[1-9][0-9]{0,2})\\.(0|[1-9][0-9]{0,2})\\.(0|[1-9][0-9]{0,4})$" },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "sizeBytes", "sha256", "architecture", "installer", "protocol", "bundleUpgradeCode", "msiUpgradeCode", "msiProductCode"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^WallpaperHUD-(Test-)?(0|[1-9][0-9]{0,2})\\.(0|[1-9][0-9]{0,2})\\.(0|[1-9][0-9]{0,4})-win-x64-setup\\.exe$" },
+        "sizeBytes": { "type": "integer", "minimum": 1, "maximum": 536870912 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "architecture": { "const": "win-x64" },
+        "installer": { "const": "wix-burn-msi" },
+        "protocol": { "const": 1 },
+        "bundleUpgradeCode": { "$ref": "#/$defs/guid" },
+        "msiUpgradeCode": { "$ref": "#/$defs/guid" },
+        "msiProductCode": { "$ref": "#/$defs/guid" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "channel": { "const": "stable" } } },
+      "then": { "properties": { "repository": { "const": "d-meloper/dmelopers-wallpaper-hud" } } },
+      "else": { "properties": { "repository": { "not": { "enum": ["d-meloper/dmelopers-wallpaper-hud", "d-meloper/dmelopers-wallpaper-hud-assets"] } } } }
+    }
+  ],
+  "$defs": {
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,2})\\.(0|[1-9][0-9]{0,2})\\.(0|[1-9][0-9]{0,4})$" },
+    "guid": { "type": "string", "pattern": "^\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}$" },
+    "safePositiveInteger": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+  }
+}

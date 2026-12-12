@@ -1,0 +1,411 @@
+/* HUD library layout. The shared settings controls, tokens and sidebar are
+   ported from the actual Block Pet source; see NOTICES.md. */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+.app {
+  --accent: var(--app-primary);
+  --accent-soft: var(--ant-color-primary-bg);
+  --layout: var(--ant-color-bg-layout);
+  --surface: var(--ant-color-bg-container);
+  --border: var(--ant-color-border-secondary);
+  --border-strong: var(--ant-color-border);
+  --text: var(--ant-color-text);
+  --muted: var(--ant-color-text-tertiary);
+  --danger: var(--ant-color-error);
+  --checker-a: var(--ant-color-fill-quaternary);
+  --checker-b: var(--ant-color-fill-tertiary);
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  background: var(--layout);
+  color: var(--text);
+}
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.ui-icon {
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--preference-content-inset, 16px);
+  background: var(--layout);
+}
+.library-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--preference-action-gap, 8px);
+}
+.header-actions .ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-actions .ui-icon {
+  margin-right: 6px;
+}
+.library-description {
+  margin: 0 0 20px;
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 20px;
+}
+.library-explore-page {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: 16px;
+}
+.library-explore-back-icon {
+  margin-inline-end: var(--preference-action-gap);
+}
+.preview-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, min(300px, calc((100% - 12px) / 2)));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.preset-empty p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+}
+.preview-symbol {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+.preset-name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.preset-group-end {
+  margin-top: 8px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.preview-card {
+  --preview-card-toolbar-size: var(--preference-icon-action-compact, 28px);
+  --preview-card-padding: 10px;
+  display: grid;
+  position: relative;
+  align-items: start;
+  gap: 6px;
+  min-width: 0;
+  padding: var(--preview-card-padding);
+  border: 1px solid var(--ant-color-border);
+  border-radius: 12px;
+  background: var(--ant-color-bg-container);
+  transition:
+    border-color var(--preference-hover-duration, 150ms),
+    background-color var(--preference-hover-duration, 150ms);
+}
+
+.preview-card:hover {
+  border-color: var(--ant-color-primary);
+}
+
+.preset-card {
+  grid-template-columns: var(--preview-card-toolbar-size) minmax(0, 1fr) auto;
+  grid-template-rows: minmax(var(--preview-card-toolbar-size), auto) 1fr;
+  cursor: pointer;
+}
+
+.preset-card-title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+
+.preset-current-status {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-primary);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.preset-card-dragging {
+  opacity: 0.5;
+}
+
+.preset-card-loading {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--ant-color-bg-container) 84%, transparent);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  cursor: progress;
+}
+
+.preset-card-drop-before {
+  box-shadow: -3px 0 0 var(--ant-color-primary);
+}
+
+.preset-card-drop-after {
+  box-shadow: 3px 0 0 var(--ant-color-primary);
+}
+
+.preset-group-drop-active {
+  border-color: var(--ant-color-primary);
+  color: var(--ant-color-primary);
+}
+
+.preview-card-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  gap: 8px;
+}
+
+.preset-select {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.preview-card-thumbnail {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary);
+}
+
+.preview-card-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preview-card-thumbnail img[hidden],
+.preview-card-thumbnail img:not([hidden]) + .preview-symbol {
+  display: none;
+}
+
+.preset-name {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.preview-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+}
+
+.preset-actions {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+}
+
+.preset-favorite-active {
+  --preference-icon-color: var(--ant-color-primary);
+}
+
+.preset-drag-handle {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.preset-drag-handle:active {
+  cursor: grabbing;
+}
+
+.preset-select:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.preset-select:focus-visible {
+  outline: 2px solid var(--preference-focus-color);
+  outline-offset: 2px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 14px 0 7px;
+}
+.field-label > span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.number-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.number-with-unit .ant-input-number {
+  width: 85px;
+}
+.development-version {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.error-text {
+  color: var(--danger) !important;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dialog-description {
+  font-size: 14px;
+  margin: 0 0 18px;
+  color: var(--ant-color-text-secondary);
+  line-height: 1.7;
+}
+.update-choices.ant-radio-group {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.choice.chosen {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.choice .ant-radio {
+  margin-top: 3px;
+}
+.choice strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.choice p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.dialog-target {
+  margin: 0 0 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.preset-plan-warning {
+  margin: 0 0 18px;
+  color: var(--ant-color-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.preset-plan-warning > p {
+  margin: 6px 0 0;
+  color: var(--ant-color-text-secondary);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ant-color-border);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

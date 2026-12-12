@@ -1,0 +1,20 @@
+{
+  "official": {
+    "display": "DMeloper's Wallpaper HUD",
+    "folder": "Wallpaper HUD",
+    "registry": "Software\\DMeloper\\WallpaperHUD\\Install",
+    "delivery": "wallpaper-hud-wix-v1",
+    "msi": "{16761F14-2AF0-497E-9F91-10816A06A5FD}",
+    "bundle": "{51B6E66C-FAAE-43EB-817E-3EB97D91D345}",
+    "namespace": "4adc6521-65f1-4ccc-8522-14b3a9e484d0"
+  },
+  "test": {
+    "display": "DMeloper's Wallpaper HUD (Test)",
+    "folder": "Wallpaper HUD Test",
+    "registry": "Software\\DMeloper\\WallpaperHUD\\TestInstall",
+    "delivery": "wallpaper-hud-wix-test-v1",
+    "msi": "{0F9A520A-81A4-4D30-B101-2F527C1F7480}",
+    "bundle": "{9223AB06-BCF9-41A9-9765-7A983D11A263}",
+    "namespace": "2d740564-7f96-4ae9-8c1c-c12fe2200fd8"
+  }
+}

@@ -1,0 +1,12 @@
+if(NOT DEFINED HUD_SPONGE_EXE OR NOT DEFINED HUD_SPONGE_SOURCE OR NOT DEFINED HUD_FIXTURE_PARENT)
+    message(FATAL_ERROR "The Sponge fixture executable, source and isolated parent are required")
+endif()
+file(MAKE_DIRECTORY "${HUD_FIXTURE_PARENT}")
+string(TIMESTAMP _stamp "%Y%m%dT%H%M%SZ" UTC)
+string(RANDOM LENGTH 10 ALPHABET 0123456789abcdef _nonce)
+set(_root "${HUD_FIXTURE_PARENT}/sponge-${_stamp}-${_nonce}")
+execute_process(COMMAND "${HUD_SPONGE_EXE}" "${HUD_SPONGE_SOURCE}" "${_root}"
+    RESULT_VARIABLE _result)
+if(NOT _result EQUAL 0)
+    message(FATAL_ERROR "Sponge presentation fixture failed (${_result}); retained at ${_root}")
+endif()

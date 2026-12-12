@@ -1,0 +1,109 @@
+{
+  "componentControls": [
+    {
+      "component": "item",
+      "field": "image.path",
+      "group": "object-editor/item",
+      "id": "component-item-image-path",
+      "kind": "imageFile",
+      "label": "이미지",
+      "order": 0
+    },
+    {
+      "component": "item",
+      "field": "image.offsetX",
+      "group": "object-editor/item",
+      "id": "component-item-image-offset-x",
+      "kind": "number",
+      "label": "X 오프셋 (DIP)",
+      "order": 1
+    },
+    {
+      "component": "item",
+      "field": "image.offsetY",
+      "group": "object-editor/item",
+      "id": "component-item-image-offset-y",
+      "kind": "number",
+      "label": "Y 오프셋 (DIP)",
+      "order": 2
+    },
+    {
+      "component": "item",
+      "field": "image.scale",
+      "group": "object-editor/item",
+      "id": "component-item-image-scale",
+      "kind": "number",
+      "label": "배율 오프셋 (1=원래 크기)",
+      "order": 3
+    },
+    {
+      "component": "item",
+      "field": "item.name",
+      "group": "object-editor/item",
+      "id": "component-item-name",
+      "kind": "text",
+      "label": "실행 객체 이름",
+      "order": 4
+    },
+    {
+      "component": "item",
+      "field": "click.target",
+      "group": "object-editor/item",
+      "id": "component-item-target",
+      "kind": "launchTarget",
+      "label": "실행 대상",
+      "order": 5
+    },
+    {
+      "component": "edit-exposure",
+      "field": "click.target",
+      "group": "object-editor/item",
+      "id": "component-edit-exposure-target",
+      "kind": "launchTarget",
+      "label": "실행 대상",
+      "order": 5
+    },
+    {
+      "component": "image",
+      "field": "image.path",
+      "group": "object-editor/image",
+      "id": "component-image-path",
+      "kind": "imageFile",
+      "label": "이미지",
+      "order": 0
+    },
+    {
+      "component": "image",
+      "field": "image.offsetX",
+      "group": "object-editor/image",
+      "id": "component-image-offset-x",
+      "kind": "number",
+      "label": "X 오프셋 (DIP)",
+      "order": 1
+    },
+    {
+      "component": "image",
+      "field": "image.offsetY",
+      "group": "object-editor/image",
+      "id": "component-image-offset-y",
+      "kind": "number",
+      "label": "Y 오프셋 (DIP)",
+      "order": 2
+    },
+    {
+      "component": "image",
+      "field": "image.scale",
+      "group": "object-editor/image",
+      "id": "component-image-scale",
+      "kind": "number",
+      "label": "배율 오프셋 (1=원래 크기)",
+      "order": 3
+    }
+  ],
+  "format": "WallpaperHUD.AssetScript",
+  "id": "component",
+  "links": [],
+  "objects": [],
+  "userControls": [],
+  "version": 4
+}

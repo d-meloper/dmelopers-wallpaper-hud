@@ -1,0 +1,25 @@
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.secrets.json
+id_rsa
+id_ed25519
+
+# Local builds, dependencies and profiles
+.cache/
+.venv/
+.vs/
+__pycache__/
+*.pyc
+node_modules/
+/build/
+/dist/
+/out/
+/ui/dist/
+/CMakeUserPresets.json

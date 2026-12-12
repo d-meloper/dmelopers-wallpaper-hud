@@ -1,0 +1,18 @@
+# Exercise the actual development library against a fresh isolated profile.
+foreach(_required HUD_PACK_EDITOR_EXE HUD_FIXTURE_PARENT)
+    if(NOT DEFINED ${_required} OR "${${_required}}" STREQUAL "")
+        message(FATAL_ERROR "Missing pack editor fixture argument: ${_required}")
+    endif()
+endforeach()
+string(TIMESTAMP _stamp "%Y%m%d-%H%M%S" UTC)
+string(RANDOM LENGTH 12 ALPHABET 0123456789abcdef _token)
+set(_root "${HUD_FIXTURE_PARENT}/native-user-library-pack-editor-${_stamp}-${_token}")
+if(EXISTS "${_root}")
+    message(FATAL_ERROR "Refusing to reuse an existing fixture: ${_root}")
+endif()
+execute_process(COMMAND "${HUD_PACK_EDITOR_EXE}" --pack-editor-bindings "${_root}"
+    RESULT_VARIABLE _result OUTPUT_VARIABLE _output ERROR_VARIABLE _error TIMEOUT 120)
+message("${_output}${_error}")
+if(NOT "${_result}" STREQUAL "0")
+    message(FATAL_ERROR "Native pack editor bindings failed (${_result}); fixture: ${_root}")
+endif()

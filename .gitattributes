@@ -1,0 +1,13 @@
+# The language bar measures the native runtime and the settings UI.
+* -linguist-detectable
+src/**/*.cpp linguist-detectable linguist-language=C++
+src/**/*.h linguist-detectable linguist-language=C++
+src/**/*.hpp linguist-detectable linguist-language=C++
+src/**/*.inl linguist-detectable linguist-language=C++
+ui/src/**/*.ts linguist-detectable
+ui/src/**/*.vue linguist-detectable
+src/third_party/** linguist-vendored -linguist-detectable
+
+# These files are read back by hash during configuration and packaging.
+contracts/content/v1/** -text
+licenses/upstream/** -text

@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.25)
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
+project(HudReleaseTransportTests LANGUAGES CXX)
+
+include(../../cmake/release-transport.cmake)
+hud_configure_release_transport()
+
+enable_testing()
+add_executable(HudReleaseTransportTests transport_tests.cpp)
+target_link_libraries(HudReleaseTransportTests PRIVATE wallpaper_hud_release_transport_fixture)
+target_compile_options(HudReleaseTransportTests PRIVATE /utf-8 /W4 /permissive- /EHsc)
+target_compile_definitions(HudReleaseTransportTests PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_link_options(HudReleaseTransportTests PRIVATE "/PDBALTPATH:%_PDB%")
+add_test(NAME HudReleaseTransportTests COMMAND HudReleaseTransportTests "${CMAKE_CURRENT_BINARY_DIR}")
+
+set(hud_app_update_src "${CMAKE_CURRENT_SOURCE_DIR}/../../src/native/domains/app_update")
+foreach(app_update_check IN ITEMS Feed Transport)
+    set(app_update_target HudAppUpdate${app_update_check}Tests)
+    string(TOLOWER "${app_update_check}" app_update_test_file)
+    add_executable(${app_update_target} "../domains/app_update/app_update_${app_update_test_file}_tests.cpp"
+        "${hud_app_update_src}/app_update_feed.cpp")
+    target_include_directories(${app_update_target} PRIVATE "../../src")
+    target_compile_features(${app_update_target} PRIVATE cxx_std_20)
+    target_compile_options(${app_update_target} PRIVATE /utf-8 /W4 /permissive- /EHsc)
+    add_test(NAME ${app_update_target} COMMAND ${app_update_target})
+endforeach()
+target_link_libraries(HudAppUpdateTransportTests PRIVATE wallpaper_hud_release_transport_fixture)

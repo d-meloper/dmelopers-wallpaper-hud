@@ -1,0 +1,106 @@
+file(GLOB_RECURSE HUD_BUILD_INPUTS LIST_DIRECTORIES false RELATIVE "${HUD_SOURCE_ROOT}"
+    "${HUD_SOURCE_ROOT}/src/*"
+    "${HUD_SOURCE_ROOT}/cmake/*"
+    "${HUD_SOURCE_ROOT}/contracts/*"
+    "${HUD_SOURCE_ROOT}/content/assets/builtin-assets/revisions/r1.dev.40/*"
+    "${HUD_SOURCE_ROOT}/ui/src/*")
+list(APPEND HUD_BUILD_INPUTS
+    CMakeLists.txt CMakePresets.json icon.png
+    tools/builtin-asset-compiler.cpp tools/settings-ui-build.ps1
+    ui/index.html ui/package.json ui/package-lock.json ui/vite.config.ts
+    ui/uno.config.ts ui/tsconfig.json ui/NOTICES.md)
+if(HUD_DISTRIBUTION_BUILD)
+    list(APPEND HUD_BUILD_INPUTS installer/wix/maintenance_gate.hpp installer/wix/update_outcome.hpp)
+endif()
+list(SORT HUD_BUILD_INPUTS)
+set(HUD_BUILD_MANIFEST "${HUD_PRODUCT_VERSION}|${HUD_BUILD_CONFIGURATION}|${HUD_BUILD_COMPILER}|${HUD_DISTRIBUTION_BUILD}\n")
+if(HUD_DISTRIBUTION_BUILD)
+    string(APPEND HUD_BUILD_MANIFEST "MSVC runtime: ${HUD_BUILD_MSVC_RUNTIME}\nRelease trust: ${HUD_BUILD_RELEASE_POLICY_SHA256}\n")
+endif()
+foreach(HUD_BUILD_INPUT IN LISTS HUD_BUILD_INPUTS)
+    file(SHA256 "${HUD_SOURCE_ROOT}/${HUD_BUILD_INPUT}" HUD_BUILD_INPUT_HASH)
+    string(APPEND HUD_BUILD_MANIFEST "${HUD_BUILD_INPUT}:${HUD_BUILD_INPUT_HASH}\n")
+endforeach()
+string(SHA256 HUD_BUILD_FINGERPRINT "${HUD_BUILD_MANIFEST}")
+set(HUD_BUILD_MARKER "// Source fingerprint: ${HUD_BUILD_FINGERPRINT}\n")
+
+# Only development uses the sequence shared by the ordinary and BuildOnly
+# launchers. Formal USER builds keep their stamp inside their own build root.
+if(NOT HUD_DISTRIBUTION_BUILD)
+set(HUD_VERSION_DIRECTORY "${HUD_SOURCE_ROOT}/.cache/development-version")
+set(HUD_VERSION_STATE "${HUD_VERSION_DIRECTORY}/state.json")
+file(MAKE_DIRECTORY "${HUD_VERSION_DIRECTORY}")
+file(LOCK "${HUD_VERSION_DIRECTORY}/sequence.lock" GUARD PROCESS TIMEOUT 30)
+set(HUD_DEVELOPMENT_MINOR 3)
+set(HUD_DEVELOPMENT_PATCH -1)
+set(HUD_PREVIOUS_FINGERPRINT "")
+if(EXISTS "${HUD_VERSION_STATE}")
+    file(READ "${HUD_VERSION_STATE}" HUD_VERSION_JSON)
+    string(JSON HUD_VERSION_FORMAT GET "${HUD_VERSION_JSON}" version)
+    string(JSON HUD_STORED_PATCH GET "${HUD_VERSION_JSON}" patch)
+    if(HUD_VERSION_FORMAT EQUAL 1)
+        if(NOT HUD_STORED_PATCH MATCHES "^[1-9][0-9]*$")
+            message(FATAL_ERROR "Invalid development version state; preserving the sequence without resetting it.")
+        endif()
+    elseif(HUD_VERSION_FORMAT EQUAL 2)
+        string(JSON HUD_STORED_MINOR GET "${HUD_VERSION_JSON}" minor)
+        if(NOT HUD_STORED_MINOR MATCHES "^[1-9][0-9]*$" OR
+           NOT HUD_STORED_PATCH MATCHES "^(0|[1-9][0-9]*)$")
+            message(FATAL_ERROR "Invalid development version state; preserving the sequence without resetting it.")
+        endif()
+        string(JSON HUD_STORED_FINGERPRINT GET "${HUD_VERSION_JSON}" fingerprint)
+        string(JSON HUD_STORED_BUILD_TIME GET "${HUD_VERSION_JSON}" builtAt)
+        if(HUD_STORED_MINOR EQUAL HUD_DEVELOPMENT_MINOR)
+            set(HUD_DEVELOPMENT_PATCH "${HUD_STORED_PATCH}")
+            set(HUD_PREVIOUS_FINGERPRINT "${HUD_STORED_FINGERPRINT}")
+            set(HUD_BUILD_TIME "${HUD_STORED_BUILD_TIME}")
+        elseif(HUD_STORED_MINOR LESS HUD_DEVELOPMENT_MINOR)
+            # The source-selected series advance starts at patch zero through the
+            # existing fingerprint, lock and atomic state-writing path.
+            set(HUD_DEVELOPMENT_PATCH -1)
+            set(HUD_PREVIOUS_FINGERPRINT "")
+        else()
+            message(FATAL_ERROR "Unsupported development version series transition; preserving the sequence without resetting it.")
+        endif()
+    else()
+        message(FATAL_ERROR "Invalid development version state; preserving the sequence without resetting it.")
+    endif()
+endif()
+if(NOT HUD_PREVIOUS_FINGERPRINT STREQUAL HUD_BUILD_FINGERPRINT)
+    math(EXPR HUD_DEVELOPMENT_PATCH "${HUD_DEVELOPMENT_PATCH} + 1")
+    string(TIMESTAMP HUD_BUILD_TIME "%Y-%m-%d %H:%M:%S UTC" UTC)
+    file(WRITE "${HUD_VERSION_STATE}.tmp"
+        "{\n  \"version\": 2,\n  \"minor\": ${HUD_DEVELOPMENT_MINOR},\n  \"patch\": ${HUD_DEVELOPMENT_PATCH},\n"
+        "  \"fingerprint\": \"${HUD_BUILD_FINGERPRINT}\",\n"
+        "  \"builtAt\": \"${HUD_BUILD_TIME}\"\n}\n")
+    file(RENAME "${HUD_VERSION_STATE}.tmp" "${HUD_VERSION_STATE}")
+endif()
+set(HUD_BUILD_ID "${HUD_PRODUCT_VERSION}-dev.0.${HUD_DEVELOPMENT_MINOR}.${HUD_DEVELOPMENT_PATCH}")
+set(HUD_DISTRIBUTION_CPP_VALUE false)
+else()
+    set(HUD_BUILD_ID "${HUD_PRODUCT_VERSION}")
+    set(HUD_DISTRIBUTION_CPP_VALUE true)
+    if(EXISTS "${HUD_BUILD_INFO_HEADER}")
+        file(READ "${HUD_BUILD_INFO_HEADER}" HUD_PREVIOUS_BUILD_INFO)
+        string(FIND "${HUD_PREVIOUS_BUILD_INFO}" "${HUD_BUILD_MARKER}" HUD_PREVIOUS_MARKER)
+        if(NOT HUD_PREVIOUS_MARKER EQUAL -1 AND
+           HUD_PREVIOUS_BUILD_INFO MATCHES "inline constexpr char builtAt\\[\\]=\"([0-9 :-]+ UTC)\";")
+            set(HUD_BUILD_TIME "${CMAKE_MATCH_1}")
+        endif()
+    endif()
+    if(NOT HUD_BUILD_TIME)
+        string(TIMESTAMP HUD_BUILD_TIME "%Y-%m-%d %H:%M:%S UTC" UTC)
+    endif()
+endif()
+set(HUD_BUILD_INFO_CONTENT
+    "#pragma once\n${HUD_BUILD_MARKER}namespace hud::buildInfo {\ninline constexpr char id[]=\"${HUD_BUILD_ID}\";\ninline constexpr char builtAt[]=\"${HUD_BUILD_TIME}\";\ninline constexpr char sourceFingerprint[]=\"${HUD_BUILD_FINGERPRINT}\";\ninline constexpr char configuration[]=\"${HUD_BUILD_CONFIGURATION}\";\ninline constexpr char compiler[]=\"${HUD_BUILD_COMPILER}\";\ninline constexpr bool distributionBuild=${HUD_DISTRIBUTION_CPP_VALUE};\n}\n")
+if(EXISTS "${HUD_BUILD_INFO_HEADER}")
+    file(READ "${HUD_BUILD_INFO_HEADER}" HUD_PREVIOUS_BUILD_INFO)
+    if(HUD_PREVIOUS_BUILD_INFO STREQUAL HUD_BUILD_INFO_CONTENT)
+        return()
+    endif()
+endif()
+get_filename_component(HUD_BUILD_INFO_DIRECTORY "${HUD_BUILD_INFO_HEADER}" DIRECTORY)
+file(MAKE_DIRECTORY "${HUD_BUILD_INFO_DIRECTORY}")
+file(WRITE "${HUD_BUILD_INFO_HEADER}" "${HUD_BUILD_INFO_CONTENT}")
+message(STATUS "DMeloper's Wallpaper HUD version: ${HUD_BUILD_ID}")
