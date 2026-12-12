@@ -4,8 +4,8 @@ src/**/*.cpp linguist-detectable linguist-language=C++
 src/**/*.h linguist-detectable linguist-language=C++
 src/**/*.hpp linguist-detectable linguist-language=C++
 src/**/*.inl linguist-detectable linguist-language=C++
-ui/src/**/*.ts linguist-detectable
-ui/src/**/*.vue linguist-detectable
+ui/src/**/*.ts linguist-detectable linguist-language=TypeScript
+ui/src/**/*.vue linguist-detectable linguist-language=Vue
 src/third_party/** linguist-vendored -linguist-detectable
 
 # These files are read back by hash during configuration and packaging.
