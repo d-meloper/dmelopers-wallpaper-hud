@@ -11,3 +11,4 @@ src/third_party/** linguist-vendored -linguist-detectable
 # These files are read back by hash during configuration and packaging.
 contracts/content/v1/** -text
 licenses/upstream/** -text
+src/content/minisign/LICENSE.minisign-verify -text

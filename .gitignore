@@ -8,6 +8,8 @@
 *.p12
 *.keystore
 *.secrets.json
+.credentials/
+credentials.local.json
 id_rsa
 id_ed25519
 
@@ -23,3 +25,5 @@ node_modules/
 /out/
 /ui/dist/
 /CMakeUserPresets.json
+/@AssetResources/*/custom/*
+!/@AssetResources/*/custom/.gitkeep

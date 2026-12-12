@@ -5,17 +5,20 @@
 ## 빌드 요구 사항
 
 - Windows x64, MSVC v143 `14.44.35207` 도구 집합이 들어 있는 Visual Studio 2022 C++ Build Tools, Windows SDK `10.0.26100.0`
-- CMake 3.25 이상, PowerShell 7, Node.js 20.11 이상 및 npm
+- Visual Studio의 **Windows용 C++ CMake 도구** 구성 요소(CMake 3.25 이상)
+- PowerShell 7, npm 및 Node.js(20.x는 20.19 이상, 22.x는 22.13 이상, 또는 24 이상)
 - 카탈로그 서명 검증기를 빌드할 Cargo와 `x86_64-pc-windows-msvc` 대상 Rust 도구 체인
 - 설정 창을 열려면 [WebView2 Evergreen Runtime](https://developer.microsoft.com/ko-kr/microsoft-edge/webview2/) 111 이상
 
 ## 로컬 빌드
 
-저장소 루트에서 Windows 프리셋으로 Studio를 빌드합니다.
+PowerShell 7에서 저장소 루트로 이동한 뒤 아래 명령을 실행하세요. 빌드 도구가 Visual Studio에 포함된 CMake의 경로를 찾습니다.
 
 ```powershell
-cmake --preset windows-image-probe
-cmake --build --preset image-probe-release --target WallpaperHUDStudio
+. ./tools/hud-build-tools.ps1
+$toolchain = Get-HudWindowsBuildToolchain
+& $toolchain.Cmake --preset windows-image-probe "-DCMAKE_GENERATOR_INSTANCE:PATH=$($toolchain.GeneratorInstance)"
+& $toolchain.Cmake --build --preset image-probe-release --target WallpaperHUDStudio
 ```
 
 실행 파일은 `out/image-probe/Release/WallpaperHUDStudio.exe`에 생성됩니다. 아래 명령은 로컬 사용자 앱을 빌드하고 실행 파일 경로를 출력합니다.
