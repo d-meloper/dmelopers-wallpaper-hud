@@ -56,7 +56,7 @@ Under **Assets**, download the installer whose name ends in `-win-x64-setup.exe`
 
 ## Basic Usage
 
-1. Launch Wallpaper HUD from the Start menu. Right-click its icon in the notification area to open Settings.
+1. Launch Wallpaper HUD from the Start menu. If you skipped the Start menu shortcut, run `WallpaperHUD.exe` from the installation folder. Right-click its icon in the notification area to open Settings.
 2. Go to **Presets → Explore presets** and import a scene. The app also downloads the public assets it needs. Select the scene under **Imported presets** to apply it.
 3. To make your own layout, turn on **Edit mode** from the notification area. Right-click an empty area of the desktop and choose **Add object**.
 4. Use **Presets → + New preset** to save your layout. Applying another preset replaces the main scene layout.
