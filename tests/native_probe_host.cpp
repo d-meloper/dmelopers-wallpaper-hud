@@ -2766,6 +2766,10 @@ void NativeProbeHost::checkSpongeDetailOpenEffects(hud::ObjectId localAudio) {
             0,0,1,1,parent,nullptr,probe.instance_,&probe);
         require(front && SetLayeredWindowAttributes(front,0,255,LWA_ALPHA),"create a private front surface for the actual renderer");
         probe.desktopSurfaces_.setHostWindow(desktopFrontSurface,front);
+        // The desktop outside this hidden fixture may have a maximized foreground window.
+        require(probe.desktopPlayback_.configure(FullscreenPlayback::Continue),"set isolated playback to continue");
+        probe.refreshDesktopPlayback();
+        require(!probe.desktopPlayback_.restricted(),"the isolated opening fixture requires an active display");
         probe.audio_.setMuted(true);
         const auto open=[&](std::optional<std::wstring_view> name,bool edit=false) {
             return probe.switchDetailScene(probe.detailSceneInput(TransitionSource::AppSettings),name,edit);
@@ -2848,7 +2852,11 @@ void NativeProbeHost::checkSpongeDetailOpenEffects(hud::ObjectId localAudio) {
             {"loadedGeneration",loading?loading->generation:0},{"sceneGeneration",probe.workspaceGeneration_}
         }.dump();
         if (trace.size()<14 && (trace.empty() || trace.back()!=observation)) trace.push_back(std::move(observation));
-        return particles.active() && attached && particles.surface()==desktopFrontSurface;
+        if (!particles.active() || !attached || particles.surface()!=desktopFrontSurface) return false;
+        const auto input=probe.detailSceneInput(TransitionSource::AppSettings);
+        require(probe.switchDetailScene(input,L"더보기",false),"switch to a disabled detail while bubbles are visible");
+        require(!particles.active() && !probe.renderer_->particleEffectActive(),"the previous bubbles leaked into the disabled detail");
+        return true;
     });},45000);
     if (!rendered) {
         for (const auto& state:trace) std::cerr<<state<<'\n';

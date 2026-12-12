@@ -240,20 +240,20 @@ check(() => assert.deepEqual(detailModals, [true, false]))
 const beforeSwitch = detailCalls.length
 detailPanelState.switchScene('detailScene.open', closedDetail, settingsClick)
 detailPanelState.switchScene('detailScene.open', closedDetail, { ...settingsKeyboardClick, isTrusted: false })
-detailPanelState.beginSwitch('detailScene.open', closedDetail, settingsPress)
+detailPanelState.beginAction('detailScene.open', closedDetail, settingsPress)
 detailView.value = { ...initialDetailView, context: { ...detailContext, expectedDetailRevision: '8' } }
 await nextTick()
 detailPanelState.switchScene('detailScene.open', closedDetail, settingsClick)
 detailView.value = initialDetailView
 await nextTick()
-detailPanelState.beginSwitch('detailScene.open', closedDetail, settingsPress)
-detailPanelState.cancelSwitch()
+detailPanelState.beginAction('detailScene.open', closedDetail, settingsPress)
+detailPanelState.cancelAction()
 detailPanelState.switchScene('detailScene.open', closedDetail, settingsClick)
-detailPanelState.beginSwitch('detailScene.open', closedDetail, settingsPress)
+detailPanelState.beginAction('detailScene.open', closedDetail, settingsPress)
 detailPanelState.switchScene('detailScene.close', openDetail, settingsClick)
 check(() => assert.equal(detailCalls.length, beforeSwitch))
 
-detailPanelState.beginSwitch('detailScene.open', closedDetail, settingsPress)
+detailPanelState.beginAction('detailScene.open', closedDetail, settingsPress)
 detailPanelState.switchScene('detailScene.open', closedDetail, settingsClick)
 await nextTick()
 detailPanelState.switchScene('detailScene.close', openDetail, settingsKeyboardClick)
@@ -272,10 +272,20 @@ await detailPanelState.confirmDialog()
 check(() => assert.deepEqual(detailCalls.at(-1), { ...detailContext, action: 'detailScene.rename', id: closedDetail.id, name: '이름 수정' }))
 
 const beforeEffects = detailCalls.length
-const disableDetailEffect = detailPanelState.toggleOpenEffect(closedDetail)
-await detailPanelState.toggleOpenEffect(closedDetail)
+detailPanelState.beginAction('detailScene.setOpenEffect', closedDetail, settingsPress)
+const refreshedDetail = { ...closedDetail, openEffectEnabled: false }
+detailView.value = { ...initialDetailView, items: [refreshedDetail, openDetail],
+  context: { ...detailContext, expectedGeneration: '9007199254741000' } }
+await nextTick()
+await detailPanelState.toggleOpenEffect(refreshedDetail, settingsClick)
+check(() => assert.equal(detailCalls.length, beforeEffects))
+detailView.value = initialDetailView
+await nextTick()
+detailPanelState.beginAction('detailScene.setOpenEffect', closedDetail, settingsPress)
+const disableDetailEffect = detailPanelState.toggleOpenEffect(closedDetail, settingsClick)
+await detailPanelState.toggleOpenEffect(closedDetail, settingsKeyboardClick)
 await disableDetailEffect
-await detailPanelState.toggleOpenEffect(openDetail)
+await detailPanelState.toggleOpenEffect(openDetail, { ...settingsKeyboardClick, type: 'keydown' })
 check(() => assert.deepEqual(detailCalls.slice(beforeEffects), [
   { ...detailContext, action: 'detailScene.setOpenEffect', id: closedDetail.id, enabled: false },
   { ...detailContext, action: 'detailScene.setOpenEffect', id: openDetail.id, enabled: true },

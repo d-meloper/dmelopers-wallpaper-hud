@@ -417,7 +417,11 @@ bool ParticleSystem::receive(Probe& host,const ImageResult& result) {
     return true;
 }
 
-void ParticleSystem::cancelDetailOpenRequest() {
+void ParticleSystem::cancelDetailOpenPlayback(Probe& host) {
+    if (playingDetailOpen_) {
+        stop(host,true);
+        return;
+    }
     if (!pendingPlay_ || !pendingPlay_->opening) return;
     pendingPlay_.reset();
     particleClipPriority_.clear();
@@ -478,6 +482,7 @@ void ParticleSystem::play(Probe& host,ObjectId id,std::optional<DetailOpenPlayba
         auto variant=std::size_t(random%(ParticleClipSet::variants-(previous?1:0)));
         if (previous && variant>=*previous) ++variant;
         ready->second.lastVariant=variant;ready->second.used=++particleClipUse_;
+        playingDetailOpen_=opening.has_value();
         activeDefinition_=registered;
         particleEffectClips_=ready->second.clips;
         const auto& clip=particleEffectClips_->clips[variant];
@@ -568,6 +573,7 @@ void ParticleSystem::stop(Probe& host,bool refresh,bool cancelPreparation) {
     }
     const bool hadEffect=particleEffect_.active() || (host.renderer_ && host.renderer_->particleEffectActive());
     particleEffect_.cancel();
+    playingDetailOpen_=false;
     pendingPlay_.reset();
     particleClipPriority_.clear();
     particleMaintenanceDirty_=true;

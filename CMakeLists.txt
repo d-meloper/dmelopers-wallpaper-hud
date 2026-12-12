@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.25)
 # configuration includes the static CRT, from the compiler checks onward.
 option(HUD_DISTRIBUTION_BUILD "Configure the formal USER release only" OFF)
 include(cmake/runtime.cmake)
-set(HUD_RELEASE_PRODUCT_VERSION 1.1.2)
+set(HUD_RELEASE_PRODUCT_VERSION 1.1.3)
 if(HUD_DISTRIBUTION_BUILD)
     set(HUD_PRODUCT_VERSION ${HUD_RELEASE_PRODUCT_VERSION})
     set(CMAKE_MSVC_RUNTIME_LIBRARY "${HUD_USER_RELEASE_CRT}")

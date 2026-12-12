@@ -21,7 +21,7 @@ public:
     void synchronize(Probe& host);
     bool receive(Probe& host,const ImageResult& result);
     void play(Probe& host,std::uint64_t objectId,std::optional<DetailOpenPlayback> opening={});
-    void cancelDetailOpenRequest();
+    void cancelDetailOpenPlayback(Probe& host);
     bool advance(Probe& host,ParticleEffectRuntime::Clock::time_point now,bool commit=false);
     void stop(Probe& host,bool refresh=false,bool cancelPreparation=false);
     void suspend(Probe& host);
@@ -59,6 +59,7 @@ private:
         std::optional<DetailOpenPlayback> opening;
     };
     std::optional<PlayRequest> pendingPlay_;
+    bool playingDetailOpen_{};
     std::map<std::wstring,std::optional<std::shared_ptr<const DecodedImage>>> particleImages_;
     struct ParticleImageRequest { std::wstring path;std::uint64_t generation{};std::string clipKey; };
     std::optional<ParticleImageRequest> loadingParticleImageRequest_;

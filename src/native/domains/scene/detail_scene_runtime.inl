@@ -271,7 +271,7 @@ bool Probe::switchDetailScene(const detail_scene::TransitionInput& input,std::op
     }
     if (changingScene) {
         ++detailSceneRevision_;
-        particleSystem_.cancelDetailOpenRequest();
+        particleSystem_.cancelDetailOpenPlayback(*this);
         stopDetailOpenAudio();
     }
     if (thumbnail) queueDetailSceneThumbnail(std::move(*thumbnail));

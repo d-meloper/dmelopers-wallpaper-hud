@@ -13,7 +13,8 @@ import { useDetailScenePreviews } from './useDetailScenePreviews'
 type Dialog = { action: 'detailScene.create', context: DetailSceneContext }
   | { action: 'detailScene.rename' | 'detailScene.delete', context: DetailSceneContext, item: DetailSceneRow }
 type SwitchAction = 'detailScene.open' | 'detailScene.close' | 'detailScene.edit'
-type SwitchPress = { action: SwitchAction, context: DetailSceneContext, id: DetailSceneRow['id'], button: EventTarget }
+type DirectAction = SwitchAction | 'detailScene.setOpenEffect'
+type ActionPress = { action: DirectAction, context: DetailSceneContext, id: DetailSceneRow['id'], button: EventTarget }
 
 const AMenuItem = AMenu.Item
 const props = defineProps<{
@@ -37,7 +38,7 @@ const submitting = computed(() => !!pending.value)
 const number = computed(() => new Intl.NumberFormat(props.locale))
 const { observe: vPreview, rejectImage } = useDetailScenePreviews(() => props.view, () => props.active)
 let focusAfterClose: HTMLElement | undefined
-let switchPress: SwitchPress | undefined
+let actionPress: ActionPress | undefined
 let disposed = false
 
 const blocked = computed(() => !!props.disabled || submitting.value || !props.view?.context)
@@ -100,9 +101,9 @@ async function sendCommand(command: DetailSceneCommand, target?: DetailSceneRow[
   return !failure
 }
 
-async function toggleOpenEffect(item: DetailSceneRow) {
-  const context = props.view?.context
-  if (!context || !canChange.value || dialog.value) return
+async function toggleOpenEffect(item: DetailSceneRow, event: MouseEvent | KeyboardEvent) {
+  const context = consumeAction('detailScene.setOpenEffect', item, event)
+  if (!context) return
   const current = props.view?.items.find(row => row.id === item.id)
   if (!current || current.openEffectEnabled !== item.openEffectEnabled) return
   await sendCommand({ ...context, action: 'detailScene.setOpenEffect', id: item.id, enabled: !item.openEffectEnabled }, item.id)
@@ -132,27 +133,35 @@ function handleNameKeydown(event: KeyboardEvent) {
   void confirmDialog()
 }
 
-function beginSwitch(action: SwitchAction, item: DetailSceneRow, event: PointerEvent) {
-  switchPress = undefined
-  const context = props.view?.context
-  if (context && !dialog.value && (action === 'detailScene.edit' ? canChange.value : canSwitch.value) &&
-    event.isTrusted && event.isPrimary && event.button === 0 && event.currentTarget)
-    switchPress = { action, context, id: item.id, button: event.currentTarget }
+function actionAllowed(action: DirectAction) {
+  return !dialog.value && (action === 'detailScene.open' || action === 'detailScene.close' ? canSwitch.value : canChange.value)
 }
 
-function cancelSwitch() {
-  switchPress = undefined
+function beginAction(action: DirectAction, item: DetailSceneRow, event: PointerEvent) {
+  actionPress = undefined
+  const context = props.view?.context
+  if (context && actionAllowed(action) && event.isTrusted && event.isPrimary && event.button === 0 && event.currentTarget)
+    actionPress = { action, context, id: item.id, button: event.currentTarget }
 }
 
-function switchScene(action: SwitchAction, item: DetailSceneRow, event: MouseEvent | KeyboardEvent) {
-  const press = switchPress
-  cancelSwitch()
+function cancelAction() {
+  actionPress = undefined
+}
+
+function consumeAction(action: DirectAction, item: DetailSceneRow, event: MouseEvent | KeyboardEvent) {
+  const press = actionPress
+  cancelAction()
   const context = props.view?.context
-  if (!event.isTrusted || !context || dialog.value || !(action === 'detailScene.edit' ? canChange.value : canSwitch.value)) return
+  if (!event.isTrusted || !context || !actionAllowed(action)) return
   // Menu items can activate with Enter, and native buttons can emit a click without a pointer press.
   if (event.type !== 'keydown' && event.detail !== 0 && (!press || press.action !== action || press.id !== item.id ||
     press.button !== event.currentTarget || !sameDetailSceneContext(press.context, context))) return
-  void sendCommand({ ...context, action, name: item.name }, item.id)
+  return context
+}
+
+function switchScene(action: SwitchAction, item: DetailSceneRow, event: MouseEvent | KeyboardEvent) {
+  const context = consumeAction(action, item, event)
+  if (context) void sendCommand({ ...context, action, name: item.name }, item.id)
 }
 
 function toggleAction(item: DetailSceneRow) {
@@ -165,7 +174,7 @@ watch(nameInput, (input) => {
 }, { flush: 'post' })
 onBeforeUnmount(() => {
   disposed = true
-  cancelSwitch()
+  cancelAction()
   if (dialog.value) emit('modal', false)
 })
 </script>
@@ -185,7 +194,7 @@ onBeforeUnmount(() => {
         :action-label="item.open ? labels.close : labels.open" :action-expanded="item.open"
         :action-icon="item.open ? 'i-solar:logout-2-linear' : 'i-solar:login-2-linear'"
         :action-disabled="!canSwitch || !!dialog"
-        @pointerdown="beginSwitch(toggleAction(item), item, $event)" @pointercancel="cancelSwitch"
+        @pointerdown="beginAction(toggleAction(item), item, $event)" @pointercancel="cancelAction"
         @activate="switchScene(toggleAction(item), item, $event)">
         <template #preview>
           <span v-preview="item.id" class="preview-card-thumbnail" aria-hidden="true">
@@ -202,14 +211,15 @@ onBeforeUnmount(() => {
             </AButton>
             <template #overlay>
               <AMenu>
-                <AMenuItem key="toggle" :disabled="!canSwitch" @pointerdown="beginSwitch(toggleAction(item), item, $event)"
-                  @pointercancel="cancelSwitch" @click="switchScene(toggleAction(item), item, $event)">
+                <AMenuItem key="toggle" :disabled="!canSwitch" @pointerdown="beginAction(toggleAction(item), item, $event)"
+                  @pointercancel="cancelAction" @click="switchScene(toggleAction(item), item, $event)">
                   {{ item.open ? labels.close : labels.open }}
                 </AMenuItem>
-                <AMenuItem key="edit" :disabled="!canChange" @pointerdown="beginSwitch('detailScene.edit', item, $event)"
-                  @pointercancel="cancelSwitch" @click="switchScene('detailScene.edit', item, $event)">{{ labels.edit }}</AMenuItem>
+                <AMenuItem key="edit" :disabled="!canChange" @pointerdown="beginAction('detailScene.edit', item, $event)"
+                  @pointercancel="cancelAction" @click="switchScene('detailScene.edit', item, $event)">{{ labels.edit }}</AMenuItem>
                 <AMenuItem key="rename" :disabled="!canChange" @click="manageScene('detailScene.rename', item)">{{ labels.rename }}</AMenuItem>
-                <AMenuItem key="open-effect" :disabled="!canChange" @click="toggleOpenEffect(item)">
+                <AMenuItem key="open-effect" :disabled="!canChange" @pointerdown="beginAction('detailScene.setOpenEffect', item, $event)"
+                  @pointercancel="cancelAction" @click="toggleOpenEffect(item, $event)">
                   {{ item.openEffectEnabled ? labels.disableOpenEffect : labels.enableOpenEffect }}
                 </AMenuItem>
                 <AMenuItem key="delete" :disabled="!canChange" danger @click="manageScene('detailScene.delete', item)">{{ labels.delete }}</AMenuItem>
