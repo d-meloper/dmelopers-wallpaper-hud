@@ -1,0 +1,23 @@
+name: Feature request / 기능 제안
+description: Suggest a feature or improvement. 필요한 기능이나 개선점을 알려 주세요.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do? / 어떤 작업을 하고 싶으신가요?
+      description: Describe the current workflow and what gets in the way. 지금 쓰는 방법과 불편한 점을 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested change / 제안하는 변경
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example / 사용 예시
+      description: Remove private data from screenshots. 화면에 포함된 개인정보는 지워 주세요.

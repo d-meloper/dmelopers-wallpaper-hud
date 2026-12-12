@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation warnings / 설치 경고 안내
+    url: https://github.com/d-meloper/dmelopers-wallpaper-hud/issues/1
+    about: Check the installer and report a warning. 설치 파일을 확인하고 경고를 제보하세요.
+  - name: Support / 지원 안내
+    url: https://github.com/d-meloper/dmelopers-wallpaper-hud/blob/main/docs/SUPPORT.md
+    about: Get help with settings, updates and presets. 설정·업데이트·프리셋 도움말을 확인하세요.

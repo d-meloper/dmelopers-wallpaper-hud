@@ -1,0 +1,32 @@
+name: update-public-badges
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-badges
+  cancel-in-progress: false
+jobs:
+  update-public-badges:
+    if: >-
+      github.repository == 'd-meloper/dmelopers-wallpaper-hud' &&
+      (github.ref == 'refs/heads/main' ||
+       (github.event_name == 'release' && !github.event.release.prerelease && startsWith(github.ref, 'refs/tags/v')))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - run: node .github/scripts/badges.mjs --publish
+        env:
+          GH_TOKEN: ${{ github.token }}

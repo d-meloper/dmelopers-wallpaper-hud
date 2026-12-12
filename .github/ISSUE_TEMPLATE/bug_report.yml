@@ -1,0 +1,45 @@
+name: Bug report / 버그 제보
+description: Tell us what went wrong. 어떤 문제가 발생했는지 알려 주세요.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove names, local paths and private data from text and screenshots.
+        제보 내용은 공개됩니다. 글과 화면에서 이름, 개인 경로와 개인정보를 지워 주세요.
+  - type: input
+    id: version
+    attributes:
+      label: App version / 앱 버전
+      description: Copy App information from About or enter the installer filename. 앱 정보에서 환경 정보를 복사하거나 설치 파일 이름을 적어 주세요.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scaling / Windows 버전과 화면 배율
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Affected preset, asset or update / 관련 프리셋·에셋·업데이트
+      description: For an update, include the previous version. 업데이트 문제라면 이전 버전을 알려 주세요.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 문제가 발생하는 과정
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior / 예상한 동작과 실제 동작
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error code or log excerpt / 오류 코드 또는 로그 일부
+      description: Include only the relevant lines. 관련 부분만 첨부해 주세요.
