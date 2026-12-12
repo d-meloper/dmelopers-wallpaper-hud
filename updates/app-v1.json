@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "product": "wallpaper-hud",
+  "repository": "d-meloper/dmelopers-wallpaper-hud",
+  "repositoryId": 1488742530,
+  "channel": "stable",
+  "sequence": 1,
+  "state": "active",
+  "version": "1.1.0",
+  "tag": "v1.1.0",
+  "asset": {
+    "name": "WallpaperHUD-1.1.0-win-x64-setup.exe",
+    "sizeBytes": 5286049,
+    "sha256": "8ac809a81d708aac742cee98724b68b927a71c59c4a921c18170f0a27d7a3577",
+    "architecture": "win-x64",
+    "installer": "wix-burn-msi",
+    "protocol": 1,
+    "bundleUpgradeCode": "{51B6E66C-FAAE-43EB-817E-3EB97D91D345}",
+    "msiUpgradeCode": "{16761F14-2AF0-497E-9F91-10816A06A5FD}",
+    "msiProductCode": "{7F5C367A-0D4F-5776-BED9-9382079EF623}"
+  }
+}
